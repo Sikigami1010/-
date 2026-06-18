@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マイクラ無茶振りジェネレーター</title>
+
+<style>
+body{
+background:#111;
+color:white;
+font-family:sans-serif;
+text-align:center;
+padding:20px;
+}
+
+h1{
+color:#55ff55;
+}
+
+select,button{
+padding:12px;
+font-size:18px;
+border-radius:10px;
+margin:10px;
+}
+
+button{
+cursor:pointer;
+}
+
+#rarity{
+font-size:28px;
+margin-top:20px;
+font-weight:bold;
+}
+
+#mission{
+background:#222;
+padding:25px;
+border-radius:20px;
+margin-top:20px;
+font-size:26px;
+line-height:1.7;
+}
+</style>
+</head>
+<body>
+
+<h1>🎮 マイクラ無茶振りジェネレーター ⛏️</h1>
+
+<select id="category">
+<option value="all">全部</option>
+<option value="survival">サバイバル</option>
+<option value="battle">戦闘</option>
+<option value="build">建築</option>
+<option value="viewer">視聴者協力</option>
+<option value="chaos">カオス</option>
+<option value="hell">鬼畜</option>
+</select>
+
+<br>
+
+<button onclick="generateMission()">
+🎲 無茶振り生成
+</button>
+
+<div id="rarity">レア度待機中</div>
+<div id="mission">ここに無茶振りが表示されます</div>
+
+<script>
+
+const missions = {
+
+survival:[
+"ダイヤ5個見つけるまで配信終われません",
+"村を発見するまで帰れません",
+"オオカミを仲間にするまで終われません",
+"地下生活だけで30分生き残るまで終われません",
+"鉄フル装備完成まで帰れません"
+],
+
+battle:[
+"クリーパー10体討伐まで終われません",
+"弓だけで敵を20体倒すまで帰れません",
+"防具なしで夜を生き抜くまで終われません",
+"エンダーマン討伐まで終われません",
+"木の剣だけでボス級討伐まで帰れません"
+],
+
+build:[
+"視聴者が選んだテーマの家を完成させるまで終われません",
+"高さ50の塔を建てるまで終われません",
+"羊毛だけで家を作るまで帰れません",
+"変な像を作るまで終われません",
+"村人専用ホテル完成まで終われません"
+],
+
+viewer:[
+"コメントで一番多かった指示を達成するまで終われません",
+"視聴者が決めた縛りで15分生存するまで終われません",
+"コメント番号下一桁の数だけ羊を集めるまで終われません",
+"視聴者投票で決まった場所へ行くまで帰れません",
+"視聴者命令を5回達成するまで終われません"
+],
+
+chaos:[
+"全てのチェストに意味不明な名前を付けるまで終われません",
+"ニワトリ王国を建国するまで終われません",
+"村人を全員VIP扱いするまで終われません",
+"ベッドを神殿化するまで終われません",
+"全てを語尾付きで実況するまで終われません"
+],
+
+hell:[
+"ダイヤを捨ててから再スタートし終われません",
+"30分間走らず生活するまで終われません",
+"ジャンプ禁止で目標達成まで終われません",
+"食料縛りで夜を越えるまで終われません",
+"チェスト禁止生活で20分生き残るまで終われません"
+]
+
+};
+
+const legendary = [
+"エンドラ討伐まで配信終われません",
+"ネザー要塞発見まで帰れません",
+"ダイヤフル装備完成まで終われません",
+"村人全員に名前を付けるまで終われません"
+];
+
+const god = [
+"視聴者が満足するまで終われません",
+"全カテゴリーを1つずつ達成するまで終われません",
+"コメント欄が『お疲れ様』で埋まるまで終われません"
+];
+
+function random(arr){
+return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function generateMission(){
+
+let roll=Math.random();
+let rarity="";
+let mission="";
+
+if(roll<0.01){
+
+rarity="🌈 GOD (1%)";
+mission=random(god);
+
+}else if(roll<0.05){
+
+rarity="👑 LEGENDARY (4%)";
+mission=random(legendary);
+
+}else{
+
+let category=document.getElementById("category").value;
+
+let pool=[];
+
+if(category==="all"){
+for(let key in missions){
+pool=pool.concat(missions[key]);
+}
+}else{
+pool=missions[category];
+}
+
+mission=random(pool);
+
+if(roll<0.20){
+rarity="💜 EPIC";
+}
+else if(roll<0.45){
+rarity="💙 RARE";
+}
+else{
+rarity="🤍 NORMAL";
+}
+
+}
+
+document.getElementById("rarity").innerHTML=rarity;
+document.getElementById("mission").innerHTML=mission;
+
+}
+
+</script>
+
+</body>
+</html>
